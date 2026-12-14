@@ -19,6 +19,7 @@
 //! assert_eq!(det.labels().unwrap()[50], 1);
 //! ```
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
 // Index loops mirror the reference NumPy code and read better in numeric kernels.
 #![allow(clippy::needless_range_loop)]
 
