@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: >-
+  If you use pyod-rs in your research, please cite this software and the PyOD
+  paper it is a port of.
+title: "pyod-rs: outlier detection in Rust"
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Kishor Datta
+repository-code: "https://github.com/kishordgupta/pyod-rs"
+url: "https://github.com/kishordgupta/pyod-rs"
+license: BSD-2-Clause
+version: 0.1.0
+keywords:
+  - outlier detection
+  - anomaly detection
+  - machine learning
+  - Rust
+references:
+  - type: article
+    title: "PyOD: A Python Toolbox for Scalable Outlier Detection"
+    authors:
+      - family-names: Zhao
+        given-names: Yue
+      - family-names: Nasrullah
+        given-names: Zain
+      - family-names: Li
+        given-names: Zheng
+    journal: "Journal of Machine Learning Research"
+    volume: 20
+    issue: 96
+    start: 1
+    end: 7
+    year: 2019
+    url: "http://jmlr.org/papers/v20/19-011.html"

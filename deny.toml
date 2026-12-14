@@ -1,0 +1,36 @@
+# cargo-deny policy. Run locally with `cargo deny check`.
+# The default build has no dependencies; everything below comes from the
+# optional `deep` feature (burn).
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+confidence-threshold = 0.8
+# Permissive and weak-copyleft licences compatible with shipping this crate
+# under BSD-2-Clause.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+
+[bans]
+# burn's dependency tree carries several major versions of common crates.
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

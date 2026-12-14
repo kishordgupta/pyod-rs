@@ -1,5 +1,10 @@
 # pyod-rs
 
+[![CI](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml)
+[![Security audit](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml)
+[![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](Cargo.toml)
+[![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
+
 A Rust port of [PyOD](https://github.com/yzhao062/pyod), covering every
 detector in `pyod/models`.
 
@@ -195,3 +200,26 @@ cargo run --release --example compare
 `examples/score_csv.rs`, `deep_score_csv.rs`, `ts_score_csv.rs` and
 `graph_score_csv.rs` print scores for CSV input. They are what the PyOD
 cross-checks used.
+
+## Requirements
+
+Rust 1.95 or newer; the version is set by the optional burn dependency and is
+checked in CI. The crate contains no `unsafe` code.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
+development workflow, [CHANGELOG.md](CHANGELOG.md) for what has changed, and
+[SECURITY.md](SECURITY.md) for reporting vulnerabilities.
+
+## Citing
+
+If you use pyod-rs in research, please cite it using the metadata in
+[CITATION.cff](CITATION.cff), together with the PyOD paper:
+
+> Zhao, Y., Nasrullah, Z. and Li, Z., 2019. PyOD: A Python Toolbox for Scalable
+> Outlier Detection. *Journal of Machine Learning Research*, 20(96), pp. 1–7.
+
+## License
+
+[BSD 2-Clause](LICENSE), the same licence as PyOD.

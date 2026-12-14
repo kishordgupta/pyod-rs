@@ -1,0 +1,46 @@
+name: Bug report
+description: Something crashes, returns an error it should not, or gives wrong results
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: The smallest program and data that show the problem.
+      render: rust
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: pyod-rs version or commit
+    validations:
+      required: true
+  - type: input
+    id: rust
+    attributes:
+      label: Rust version and platform
+      description: Output of `rustc -Vv`.
+    validations:
+      required: true
+  - type: dropdown
+    id: features
+    attributes:
+      label: Cargo features
+      options:
+        - default
+        - deep
+    validations:
+      required: true
+  - type: textarea
+    id: pyod
+    attributes:
+      label: Comparison with PyOD
+      description: If the result differs from PyOD, give the PyOD version and its output on the same data.

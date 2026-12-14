@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/kishordgupta/pyod-rs/security/advisories/new
+    about: Report security problems privately, not in a public issue.
+  - name: Question about PyOD itself
+    url: https://github.com/yzhao062/pyod
+    about: Questions about the Python library belong in the PyOD repository.
