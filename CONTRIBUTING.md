@@ -64,6 +64,23 @@ without optimisation.
 - **Benchmarks.** Follow [docs/BENCHMARKING.md](docs/BENCHMARKING.md) before
   adding or changing a timing claim, and commit the raw measurements.
 
+## Documentation site
+
+The [documentation site](https://kishordgupta.github.io/pyod-rs/) is built from
+`docs/` with [mdBook](https://rust-lang.github.io/mdBook/), plus the rustdoc API
+reference, and is published by the `Docs site` workflow on every push to
+`main`. To preview a change to the guide:
+
+```bash
+cargo install mdbook --locked
+mdbook serve --open
+```
+
+Pages are listed in `docs/SUMMARY.md`. Keep links between pages relative, and
+link to files outside `docs/` by their GitHub URL; the workflow fails on a
+broken internal link. The "Models and PyOD parity" page is pulled from the
+README sections marked with `ANCHOR` comments, so edit those in the README.
+
 ## Adding a detector
 
 1. Add `src/models/<name>.rs` (or `src/deep/<name>.rs` for a neural model) and

@@ -16,7 +16,7 @@ Original environment: NumPy 2.0.2 with Accelerate BLAS, scikit-learn 1.6.1, PyTo
 
 ## A reproducible shared-input subset
 
-The same [benchmark_pyod.py](../scripts/benchmark_pyod.py) is included in both ports. It supports ABOD, COPOD, ECOD, HBOS, IForest, KNN, LOF and PCA, and can run PyOD alone or with either/both ports. Python is a benchmark dependency only; it is not required by the native libraries.
+The same [benchmark_pyod.py](https://github.com/kishordgupta/pyod-rs/blob/main/scripts/benchmark_pyod.py) is included in both ports. It supports ABOD, COPOD, ECOD, HBOS, IForest, KNN, LOF and PCA, and can run PyOD alone or with either/both ports. Python is a benchmark dependency only; it is not required by the native libraries.
 
 Clone the two repositories as sibling directories. From their parent directory:
 

@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml)
 [![Security audit](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml)
+[![Docs](https://img.shields.io/badge/docs-kishordgupta.github.io%2Fpyod--rs-blue.svg)](https://kishordgupta.github.io/pyod-rs/)
 [![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](Cargo.toml)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
 
@@ -34,8 +35,11 @@ let conf   = det.predict_confidence(&x_test)?;
 
 ## Getting started
 
+The [documentation site](https://kishordgupta.github.io/pyod-rs/) has the guide and the full [API reference](https://kishordgupta.github.io/pyod-rs/api/pyod_rs/).
+
 See [the usage guide](docs/USAGE.md) for installation, complete examples, model selection, data preparation, and how to interpret scores, labels, probabilities and confidence. See [the benchmark guide](docs/BENCHMARKING.md) for the timing protocol and a shared-input comparison with PyOD.
 
+<!-- ANCHOR: interfaces -->
 ## Interfaces
 
 | PyOD | Rust |
@@ -48,7 +52,9 @@ See [the usage guide](docs/USAGE.md) for installation, complete examples, model 
 | ensembles' base estimators | `DetectorFactory` closures or `Box<dyn Detector>` |
 | PyThresh `contamination` objects | `Thresholder` trait + `apply_thresholder` |
 | `combination` | `models::combination::{average, maximization, median, majority_vote, aom, moa}` |
+<!-- ANCHOR_END: interfaces -->
 
+<!-- ANCHOR: models -->
 ## Models and how they compare with PyOD 3.6.7
 
 Each model was run through PyOD and the port on the same data.
@@ -96,6 +102,7 @@ Examples from the cross-checks:
 - **KPCA** keeps every component by default, so training scores are rounding noise in both libraries. Set `n_components`.
 - **The VAE's default `capacity = 0`** clamps the KL term to zero.
 - **GUIDE** rejects triangle-free graphs.
+<!-- ANCHOR_END: models -->
 
 ## Speed
 
@@ -174,6 +181,7 @@ Setup: PyOD 3.6.7, NumPy 2.0.2 (Accelerate BLAS), scikit-learn 1.6.1, PyTorch 2.
 Rust 1.99.1 release build, burn 0.22; Apple clang 21 at `-O2`. Each run uses a fresh detector, and CSV loading is not timed.
 </details>
 
+<!-- ANCHOR: not-ported -->
 ## Not ported
 
 - `so_gaal_new.py`: an unexported, unfinished refactor of SO-GAAL.
@@ -188,6 +196,7 @@ Rust 1.99.1 release build, burn 0.22; Apple clang 21 at `-O2`. Each run uses a f
   thousand nodes.
 - burn's random seed is process-wide, so neural training is serialised across
   threads to keep results reproducible.
+<!-- ANCHOR_END: not-ported -->
 
 ## Running
 

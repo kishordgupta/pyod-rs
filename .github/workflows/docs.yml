@@ -1,0 +1,99 @@
+name: Docs site
+
+# Builds the documentation site (mdBook guide + rustdoc API reference) and
+# publishes it to GitHub Pages at https://kishordgupta.github.io/pyod-rs/.
+# Pull requests build the site without publishing it.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  # Never cancel a deployment that is already publishing.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: docs-site
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: mdbook@0.5.4
+      - name: Build guide
+        run: mdbook build
+      - name: Build API reference
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --locked --no-deps --all-features
+      - name: Assemble site
+        run: |
+          rm -rf target/book/api
+          cp -r target/doc target/book/api
+          rm -f target/book/api/.lock
+          # /api/ redirects to the crate's front page.
+          cat > target/book/api/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>pyod-rs API reference</title>
+          <meta http-equiv="refresh" content="0; url=pyod_rs/index.html">
+          <link rel="canonical" href="pyod_rs/index.html">
+          </head>
+          <body><a href="pyod_rs/index.html">pyod-rs API reference</a></body>
+          </html>
+          HTML
+      - name: Check internal links
+        run: |
+          # Every relative link in the guide must point at a file in the site.
+          status=0
+          while IFS= read -r page; do
+            dir=$(dirname "$page")
+            while IFS= read -r href; do
+              target="${href%%#*}"
+              [ -z "$target" ] && continue
+              if [ ! -e "$dir/$target" ]; then
+                echo "::error file=${page}::broken link: $href"
+                status=1
+              fi
+            done < <(grep -oE '<a [^>]*href="[^"]+"' "$page" \
+              | sed -E 's/.*href="([^"]+)"/\1/' \
+              | grep -vE '^(https?:|mailto:|#|javascript:)')
+          done < <(find target/book -path target/book/api -prune -o -name '*.html' -print)
+          exit $status
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: target/book
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment
