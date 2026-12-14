@@ -1,0 +1,24 @@
+# Documentation site, built with mdBook (https://rust-lang.github.io/mdBook/).
+# The pages live in docs/ so they also read as plain Markdown on GitHub.
+#   mdbook serve --open     # live preview
+#   mdbook build            # output in target/book
+[book]
+title = "pyod-rs"
+description = "Outlier and anomaly detection in pure Rust: a port of PyOD"
+authors = ["Kishor Datta Gupta"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "target/book"
+create-missing = false
+
+[output.html]
+site-url = "/pyod-rs/"
+git-repository-url = "https://github.com/kishordgupta/pyod-rs"
+edit-url-template = "https://github.com/kishordgupta/pyod-rs/edit/main/{path}"
+no-section-label = true
+
+# The examples need the pyod-rs crate, which the Rust Playground does not have.
+[output.html.playground]
+runnable = false

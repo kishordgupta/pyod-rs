@@ -29,5 +29,7 @@ Everything below will ship as `0.1.0`, the first release.
   Transformer, and the graph models DOMINANT, AnomalyDAE, CoLA, CONAD and GUIDE.
 - Usage and benchmarking guides, runnable examples, and a shared-input
   benchmark script for comparing against PyOD.
+- Documentation site at <https://kishordgupta.github.io/pyod-rs/>: the guide
+  as an mdBook, with the rustdoc API reference under `/api/`.
 
 [Unreleased]: https://github.com/kishordgupta/pyod-rs/commits/main

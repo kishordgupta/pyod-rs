@@ -25,7 +25,7 @@ Pin a commit with Cargo's `rev` option and keep `Cargo.lock` for reproducible ap
 
 ## Fit and score
 
-[examples/quickstart.rs](../examples/quickstart.rs) is a complete runnable program:
+[examples/quickstart.rs](https://github.com/kishordgupta/pyod-rs/blob/main/examples/quickstart.rs) is a complete runnable program:
 
 ```rust
 use pyod_rs::{Detector, Ecod, ProbaMethod, Result};
@@ -108,7 +108,7 @@ For deterministic models, compare training and test scores within a stated numer
 
 ROC AUC measures ranking across thresholds, while average precision summarizes the precision-recall curve and depends on class prevalence. Neither measures accuracy at the selected threshold. For an alerting system, also measure precision, recall, false positives per day and detection delay at the chosen threshold.
 
-The ports document deliberate differences for IForest, GAAL, AnoGAN, DevNet, ALAD, LSCP, VAE and degenerate PCA cases. In particular, the IForest score convention has a constant offset relative to PyOD for an otherwise identical forest; independently trained forests also differ through randomness. Matching AUC alone does not establish identical scores, calibrated probabilities or deployment performance. See the README for the model-specific differences.
+The ports document deliberate differences for IForest, GAAL, AnoGAN, DevNet, ALAD, LSCP, VAE and degenerate PCA cases. In particular, the IForest score convention has a constant offset relative to PyOD for an otherwise identical forest; independently trained forests also differ through randomness. Matching AUC alone does not establish identical scores, calibrated probabilities or deployment performance. See [Models and PyOD parity](MODELS.md) for the model-specific differences.
 
 ## Choosing a method and interface
 
