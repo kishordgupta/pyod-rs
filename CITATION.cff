@@ -11,6 +11,7 @@ repository-code: "https://github.com/kishordgupta/pyod-rs"
 url: "https://github.com/kishordgupta/pyod-rs"
 license: BSD-2-Clause
 version: 0.1.0
+date-released: 2026-12-15
 keywords:
   - outlier detection
   - anomaly detection

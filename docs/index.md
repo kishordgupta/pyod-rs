@@ -15,8 +15,9 @@ outlier detection library. It covers every detector in `pyod/models` behind one
 ```toml
 [dependencies]
 # Classical models:
-pyod-rs = { git = "https://github.com/kishordgupta/pyod-rs.git" }
-# Add features = ["deep"] for the neural models.
+pyod-rs = "0.1"
+# With the neural models:
+# pyod-rs = { version = "0.1", features = ["deep"] }
 ```
 
 The crate is imported as `pyod_rs`.

@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/ci.yml)
 [![Security audit](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml/badge.svg?branch=main)](https://github.com/kishordgupta/pyod-rs/actions/workflows/audit.yml)
-[![Docs](https://img.shields.io/badge/docs-kishordgupta.github.io%2Fpyod--rs-blue.svg)](https://kishordgupta.github.io/pyod-rs/)
+[![crates.io](https://img.shields.io/crates/v/pyod-rs.svg)](https://crates.io/crates/pyod-rs)
+[![docs.rs](https://img.shields.io/docsrs/pyod-rs?label=docs.rs)](https://docs.rs/pyod-rs)
+[![Docs](https://img.shields.io/badge/guide-kishordgupta.github.io%2Fpyod--rs-blue.svg)](https://kishordgupta.github.io/pyod-rs/)
 [![Rust 1.95+](https://img.shields.io/badge/rust-1.95%2B-orange.svg)](Cargo.toml)
 [![License: BSD-2-Clause](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
 
@@ -17,8 +19,9 @@ detector in `pyod/models`.
 ```toml
 [dependencies]
 # Classical models:
-pyod-rs = { git = "https://github.com/kishordgupta/pyod-rs.git" }
-# Add features = ["deep"] for neural models.
+pyod-rs = "0.1"
+# With the neural models:
+# pyod-rs = { version = "0.1", features = ["deep"] }
 ```
 
 ```rust
