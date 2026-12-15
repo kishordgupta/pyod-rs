@@ -27,9 +27,6 @@ publishes the crate to crates.io and creates the GitHub release.
 3. **Environment.** In the GitHub repository settings, open the `release`
    environment (GitHub creates it on the first release run) and, ideally,
    require a reviewer so a pushed tag cannot publish without approval.
-4. **After the first publish**, switch the install snippets in `README.md` and
-   `docs/USAGE.md` from the git dependency to `pyod-rs = "0.1"`, and add the
-   crates.io and docs.rs badges to the README.
 
 ## Release checklist
 
@@ -39,7 +36,9 @@ publishes the crate to crates.io and creates the GitHub release.
 3. In `CHANGELOG.md`, rename `[Unreleased]` to the new version with today's
    date, add a fresh empty `[Unreleased]`, and update the link references at
    the bottom.
-4. Update `version` in `CITATION.cff`.
+4. Update `version` and `date-released` in `CITATION.cff`, and the version in
+   the install snippets in `README.md`, `docs/index.md` and `docs/USAGE.md` if
+   the minor version changed.
 5. Open a pull request with these changes and merge it.
 6. Tag the merge commit and push the tag:
 

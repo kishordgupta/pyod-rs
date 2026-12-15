@@ -1,8 +1,21 @@
 # Using pyod-rs
 
-`pyod-rs` provides native Rust detectors with a PyOD-like interface. The default build has no runtime dependencies; the optional `deep` feature adds burn 0.22 and CPU neural detectors. Use source installation below rather than assuming a crates.io release is available.
+`pyod-rs` provides native Rust detectors with a PyOD-like interface. The default build has no runtime dependencies; the optional `deep` feature adds burn 0.22 and CPU neural detectors.
 
 ## Install and run
+
+Add the crate to your application's `Cargo.toml`:
+
+```toml
+[dependencies]
+pyod-rs = "0.1"
+# With the neural detectors:
+# pyod-rs = { version = "0.1", features = ["deep"] }
+```
+
+The crate import is `pyod_rs` (underscore). Keep `Cargo.lock` for reproducible application builds, and build performance-sensitive applications with `--release`.
+
+To run the examples and tests, clone the repository:
 
 ```bash
 git clone https://github.com/kishordgupta/pyod-rs.git
@@ -13,15 +26,7 @@ cargo test --release
 cargo test --release --features deep
 ```
 
-For an application, add this to its `Cargo.toml`:
-
-```toml
-[dependencies]
-pyod-rs = { git = "https://github.com/kishordgupta/pyod-rs.git" }
-# Or add features = ["deep"] for neural detectors.
-```
-
-Pin a commit with Cargo's `rev` option and keep `Cargo.lock` for reproducible application builds. For an adjacent local checkout, use `pyod-rs = { path = "../pyod-rs" }` instead. The crate import is `pyod_rs` (underscore). Build performance-sensitive applications with `--release`.
+To use unreleased changes, depend on the repository with `pyod-rs = { git = "https://github.com/kishordgupta/pyod-rs.git" }` and pin a commit with Cargo's `rev` option, or use `pyod-rs = { path = "../pyod-rs" }` for an adjacent local checkout.
 
 ## Fit and score
 

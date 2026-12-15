@@ -8,7 +8,9 @@ called out under **Changed** or **Removed**.
 
 ## [Unreleased]
 
-Everything below will ship as `0.1.0`, the first release.
+## [0.1.0] - 2026-12-15
+
+First release.
 
 ### Added
 
@@ -32,4 +34,5 @@ Everything below will ship as `0.1.0`, the first release.
 - Documentation site at <https://kishordgupta.github.io/pyod-rs/>: the guide
   as an mdBook, with the rustdoc API reference under `/api/`.
 
-[Unreleased]: https://github.com/kishordgupta/pyod-rs/commits/main
+[Unreleased]: https://github.com/kishordgupta/pyod-rs/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/kishordgupta/pyod-rs/releases/tag/v0.1.0
