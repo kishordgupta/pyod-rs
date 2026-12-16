@@ -4,6 +4,9 @@ pyod-rs is a Rust port of [PyOD](https://github.com/yzhao062/pyod), the Python
 outlier detection library. It covers every detector in `pyod/models` behind one
 `Detector` trait that mirrors PyOD's `BaseDetector`.
 
+This is an independent, unofficial port and is not affiliated with or endorsed by
+the PyOD project.
+
 - **Default build:** no dependencies. Includes the classical, ensemble,
   time-series and non-neural graph detectors.
 - **`deep` feature:** adds the neural-network detectors, built on
